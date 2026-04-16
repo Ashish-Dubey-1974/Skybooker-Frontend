@@ -1,0 +1,84 @@
+<div class="page-container" style="max-width:800px">
+  <a routerLink="/my-bookings" class="back-link">← My Bookings</a>
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+  <div class="alert alert-success" *ngIf="success">{{success}}</div>
+
+  <ng-container *ngIf="booking && !loading">
+    <div class="booking-title-row">
+      <div>
+        <h1 class="page-title" style="margin-bottom:0.25rem">Booking Details</h1>
+        <div class="pnr-display">PNR: <strong>{{booking.pnrCode}}</strong></div>
+      </div>
+      <span class="badge" [ngClass]="getStatusClass(booking.status)" style="font-size:0.875rem">{{booking.status}}</span>
+    </div>
+
+    <div class="card" *ngIf="booking.flight">
+      <h3 class="section-heading">Flight</h3>
+      <div class="flight-detail-row">
+        <div class="fd-times">
+          <div>{{formatTime(booking.flight.departureTime)}}</div>
+          <div class="fd-code">{{booking.flight.originCode}}</div>
+          <div class="fd-city">{{booking.flight.originName}}</div>
+        </div>
+        <div class="fd-middle">
+          <div class="fd-line"></div>
+          <div class="fd-duration">{{booking.flight.flightNumber}}</div>
+          <div class="fd-line"></div>
+        </div>
+        <div class="fd-times" style="text-align:right">
+          <div>{{formatTime(booking.flight.arrivalTime)}}</div>
+          <div class="fd-code">{{booking.flight.destinationCode}}</div>
+          <div class="fd-city">{{booking.flight.destinationName}}</div>
+        </div>
+      </div>
+      <div class="detail-chips">
+        <span class="chip">📅 {{formatDate(booking.flight.departureTime)}}</span>
+        <span class="chip">✈ {{booking.flight.airlineName}}</span>
+        <span class="chip">🧳 {{booking.tripType.replace('_',' ')}}</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-heading">Passengers</h3>
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Name</th><th>Type</th><th>Seat</th><th>Ticket</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let p of booking.passengers">
+              <td>{{p.title}} {{p.firstName}} {{p.lastName}}</td>
+              <td>{{p.passengerType}}</td>
+              <td><strong>{{p.seatNumber}}</strong></td>
+              <td><span class="mono">{{p.ticketNumber || '–'}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="details-grid">
+      <div class="card">
+        <h3 class="section-heading">Fare Breakdown</h3>
+        <div class="fare-row"><span>Base Fare</span><span>₹{{booking.baseFare | number}}</span></div>
+        <div class="fare-row"><span>Taxes</span><span>₹{{booking.taxes | number}}</span></div>
+        <div class="fare-row" *ngIf="booking.ancillaryCharges>0"><span>Ancillaries</span><span>₹{{booking.ancillaryCharges | number}}</span></div>
+        <div class="fare-total"><span>Total</span><span>₹{{booking.totalFare | number}}</span></div>
+      </div>
+      <div class="card" *ngIf="payment">
+        <h3 class="section-heading">Payment</h3>
+        <div class="fare-row"><span>Status</span><span class="badge badge-success">{{payment.status}}</span></div>
+        <div class="fare-row"><span>Mode</span><span>{{payment.paymentMode}}</span></div>
+        <div class="fare-row"><span>Transaction</span><span class="mono">{{payment.transactionId || '–'}}</span></div>
+        <div class="fare-row" *ngIf="payment.paidAt"><span>Paid At</span><span>{{formatDate(payment.paidAt)}}</span></div>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <a *ngIf="canCheckIn()" [routerLink]="['/checkin', booking.bookingId]" class="btn btn-primary">✈ Web Check-In</a>
+      <button *ngIf="payment" class="btn btn-secondary" (click)="downloadReceipt()">📥 Receipt PDF</button>
+      <button *ngIf="canCancel()" class="btn btn-danger" (click)="cancel()" [disabled]="cancelling">
+        {{cancelling ? 'Cancelling...' : '✕ Cancel Booking'}}
+      </button>
+    </div>
+  </ng-container>
+</div>

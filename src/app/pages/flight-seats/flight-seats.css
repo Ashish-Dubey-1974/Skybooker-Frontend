@@ -1,0 +1,12 @@
+.page-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.25rem; }
+.back-link { display: block; color: #0ea5e9; font-size: 0.8rem; text-decoration: none; margin-bottom: 0.3rem; }
+.section-heading { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.75rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem; }
+.form-panel { margin-bottom: 1.5rem; }
+.form-hint { margin: -0.25rem 0 0.9rem; color: #64748b; font-size: 0.85rem; }
+.card { margin-bottom: 1rem; }
+.seats-stats { display: flex; gap: 1rem; font-size: 0.8rem; color: #64748b; margin-bottom: 0.75rem; }
+.seats-mini-grid { display: flex; flex-wrap: wrap; gap: 4px; }
+.seat-mini { width: 36px; height: 30px; border-radius: 5px 5px 2px 2px; font-size: 0.62rem; font-weight: 600; display: flex; align-items: center; justify-content: center; border: 1.5px solid transparent; }
+.seat-mini.avail { background: #d1fae5; border-color: #10b981; color: #065f46; }
+.seat-mini.held { background: #fef3c7; border-color: #f59e0b; }
+.seat-mini.booked { background: #fee2e2; border-color: #ef4444; }

@@ -1,0 +1,38 @@
+<section class="auth-page">
+  <div class="auth-panel">
+    <h1>Login to SkyBooker</h1>
+    <p>Access your flights, bookings, and account details.</p>
+
+    <form #loginForm="ngForm" (ngSubmit)="submit(loginForm)">
+      <label>
+        Email
+        <input type="email" name="email" [(ngModel)]="credentials.email" required />
+      </label>
+
+      <label>
+        Password
+        <input type="password" name="password" [(ngModel)]="credentials.password" required minlength="6" />
+      </label>
+
+      <button type="submit" [disabled]="isLoading" class="button primary">
+        {{ isLoading ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+
+    <div class="auth-divider"><span>or</span></div>
+
+    <app-google-auth-button
+      text="signin_with"
+      (credential)="handleGoogleCredential($event)"
+      (unavailable)="handleGoogleUnavailable($event)">
+    </app-google-auth-button>
+    <p class="google-status" *ngIf="isGoogleLoading">Signing in with Google...</p>
+
+    <div class="auth-footer">
+      <span>New here?</span>
+      <a routerLink="/register">Create an account</a>
+    </div>
+
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </div>
+</section>

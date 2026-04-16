@@ -1,0 +1,84 @@
+<div class="page-container">
+  <div class="flights-layout">
+    <!-- Filters Sidebar -->
+    <aside class="filters-sidebar card">
+      <h3 class="filter-title">Filters</h3>
+      <div class="form-group">
+        <label class="form-label">Sort By</label>
+        <select class="form-control" [(ngModel)]="sortBy" (change)="applyFilters()">
+          <option value="price">Price (Low → High)</option>
+          <option value="duration">Duration</option>
+          <option value="departure">Departure Time</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Max Price (₹)</label>
+        <input type="number" class="form-control" [(ngModel)]="maxPrice" (input)="applyFilters()" placeholder="Any price" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Airline</label>
+        <input type="text" class="form-control" [(ngModel)]="filterAirline" (input)="applyFilters()" placeholder="Filter by airline" />
+      </div>
+    </aside>
+
+    <!-- Results -->
+    <main class="flights-results">
+      <div class="results-header">
+        <h1 class="page-title">
+          <span *ngIf="origin && dest">{{origin}} → {{dest}}</span>
+          <span *ngIf="!origin">Available Flights</span>
+        </h1>
+        <span class="results-count" *ngIf="!loading">{{filteredFlights.length}} flight(s) found</span>
+      </div>
+
+      <div class="alert alert-error" *ngIf="error">{{error}}</div>
+
+      <div class="loading-spinner" *ngIf="loading">
+        <div class="spinner"></div> Loading flights...
+      </div>
+
+      <div *ngIf="!loading && filteredFlights.length === 0 && !error" class="empty-state">
+        <div class="empty-state-icon">✈️</div>
+        <h3>No flights found</h3>
+        <p>Try adjusting your search or filters.</p>
+        <a routerLink="/" class="btn btn-primary">Back to Search</a>
+      </div>
+
+      <div *ngFor="let flight of filteredFlights" class="flight-card" (click)="selectFlight(flight)">
+        <div class="airline-logo">
+          <img *ngIf="flight.airlineLogo" [src]="flight.airlineLogo" [alt]="flight.airlineName" onerror="this.style.display='none'" />
+          <div class="airline-abbr">{{flight.airlineName.substring(0,2).toUpperCase()}}</div>
+        </div>
+        <div class="flight-route-info">
+          <div class="route-times">
+            <span>{{formatTime(flight.departureTime)}}</span>
+            <div class="route-line">
+              <span class="route-code">{{flight.originAirportCode}}</span>
+              <div class="line"></div>
+              <span class="duration-label">{{formatDuration(flight.durationMinutes)}}</span>
+              <div class="line"></div>
+              <span class="route-code">{{flight.destinationAirportCode}}</span>
+            </div>
+            <span>{{formatTime(flight.arrivalTime)}}</span>
+          </div>
+          <div class="route-cities">
+            <span>{{flight.originCity}}</span>
+            <span>{{flight.destinationCity}}</span>
+          </div>
+          <div class="flight-tags">
+            <span class="tag">{{flight.aircraftType}}</span>
+            <span class="tag">{{flight.airlineName}}</span>
+            <span class="badge" [ngClass]="getStatusClass(flight.status)">{{flight.status}}</span>
+          </div>
+        </div>
+        <div class="flight-meta">
+          <div class="flight-price">₹{{flight.basePrice | number}}</div>
+          <div class="seats-left" [class.low]="flight.availableSeats < 5">
+            {{flight.availableSeats}} seats left
+          </div>
+          <button class="btn btn-primary btn-sm" type="button">Select →</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

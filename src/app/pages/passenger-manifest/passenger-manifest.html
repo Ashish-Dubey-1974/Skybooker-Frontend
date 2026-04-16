@@ -1,0 +1,38 @@
+<div class="page-container">
+  <a [routerLink]="['/airline/flights']" class="back-link">← Manage Flights</a>
+  <h1 class="page-title">Passenger Manifest</h1>
+  <div class="alert alert-success" *ngIf="alertSent">Alert sent to all passengers!</div>
+
+  <div class="stats-grid" style="margin-bottom:1.5rem">
+    <div class="stat-card"><div class="stat-label">Total Bookings</div><div class="stat-value">{{bookings.length}}</div></div>
+    <div class="stat-card" style="border-color:#10b981"><div class="stat-label">Total Passengers</div><div class="stat-value" style="color:#065f46">{{totalPassengers}}</div></div>
+    <div class="stat-card" style="border-color:#0ea5e9"><div class="stat-label">Checked In</div><div class="stat-value" style="color:#0369a1">{{checkedIn}}</div></div>
+  </div>
+
+  <div class="card send-alert-card">
+    <h3 class="section-heading">Send Flight Alert</h3>
+    <div class="send-alert-row">
+      <input class="form-control" type="text" [(ngModel)]="alertMsg" placeholder="e.g. Flight delayed by 1 hour due to weather" style="flex:1" />
+      <button class="btn btn-primary" (click)="sendAlert()">Send to All Passengers</button>
+    </div>
+  </div>
+
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="table-wrapper" *ngIf="!loading">
+    <table>
+      <thead><tr><th>PNR</th><th>Passenger</th><th>Seat</th><th>Meal</th><th>Type</th><th>Checked In</th></tr></thead>
+      <tbody>
+        <ng-container *ngFor="let b of bookings">
+          <tr *ngFor="let p of b.passengers">
+            <td class="mono">{{b.pnrCode}}</td>
+            <td>{{p.title}} {{p.firstName}} {{p.lastName}}</td>
+            <td><strong>{{p.seatNumber}}</strong></td>
+            <td>{{b.mealPreference || '–'}}</td>
+            <td><span class="badge badge-neutral">{{p.passengerType}}</span></td>
+            <td><span class="badge" [ngClass]="p.checkedIn ? 'badge-success' : 'badge-neutral'">{{p.checkedIn ? 'Yes' : 'No'}}</span></td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+</div>

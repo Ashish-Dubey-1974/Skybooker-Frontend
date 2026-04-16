@@ -1,0 +1,36 @@
+<div class="page-container">
+  <h1 class="page-title">All Bookings</h1>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+  <div class="alert alert-success" *ngIf="success">{{success}}</div>
+  <div class="filter-bar">
+    <input class="form-control" type="text" [(ngModel)]="searchQuery" (input)="applyFilter()" placeholder="Search by PNR or email..." style="max-width:280px" />
+    <select class="form-control" [(ngModel)]="filterStatus" (change)="applyFilter()" style="max-width:180px">
+      <option value="">All Statuses</option>
+      <option value="PENDING">Pending</option>
+      <option value="CONFIRMED">Confirmed</option>
+      <option value="CANCELLED">Cancelled</option>
+      <option value="COMPLETED">Completed</option>
+    </select>
+    <span style="font-size:0.875rem;color:#64748b">{{filtered.length}} bookings</span>
+  </div>
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="table-wrapper" *ngIf="!loading">
+    <table>
+      <thead><tr><th>PNR</th><th>Route</th><th>Booked</th><th>Total Fare</th><th>Status</th><th>Contact</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let b of filtered">
+          <td><strong class="mono">{{b.pnrCode}}</strong></td>
+          <td>{{b.flight?.originCode || '?'}} → {{b.flight?.destinationCode || '?'}}</td>
+          <td>{{formatDate(b.bookedAt)}}</td>
+          <td>₹{{b.totalFare | number}}</td>
+          <td><span class="badge" [ngClass]="getStatusClass(b.status)">{{b.status}}</span></td>
+          <td style="font-size:0.8rem">{{b.contactEmail}}</td>
+          <td class="action-td">
+            <a [routerLink]="['/booking', b.bookingId]" class="btn btn-secondary btn-sm">View</a>
+            <button *ngIf="b.status === 'CONFIRMED' || b.status === 'PENDING'" class="btn btn-danger btn-sm" (click)="cancelBooking(b)">Cancel</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

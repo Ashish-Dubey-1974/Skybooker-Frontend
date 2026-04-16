@@ -1,0 +1,57 @@
+<div class="page-container">
+  <h1 class="page-title">My Bookings</h1>
+
+  <div class="tabs">
+    <button class="tab-btn" [class.active]="activeTab==='upcoming'" (click)="activeTab='upcoming'">
+      Upcoming ({{upcoming.length}})
+    </button>
+    <button class="tab-btn" [class.active]="activeTab==='past'" (click)="activeTab='past'">
+      Past ({{past.length}})
+    </button>
+  </div>
+
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div class="empty-state" *ngIf="!loading && displayedBookings.length === 0">
+    <div class="empty-state-icon">✈️</div>
+    <h3>No {{activeTab}} bookings</h3>
+    <p>Book a flight to get started!</p>
+    <a routerLink="/" class="btn btn-primary">Search Flights</a>
+  </div>
+
+  <div *ngFor="let b of displayedBookings" class="booking-card card">
+    <div class="booking-header">
+      <div class="booking-route">
+        <span class="route-text">{{b.flight?.originCode || '?'}} → {{b.flight?.destinationCode || '?'}}</span>
+        <span class="airline-text">{{b.flight?.airlineName}} · {{b.flight?.flightNumber}}</span>
+      </div>
+      <span class="badge" [ngClass]="getStatusClass(b.status)">{{b.status}}</span>
+    </div>
+    <div class="booking-meta">
+      <div class="meta-item">
+        <span class="meta-label">PNR</span>
+        <span class="pnr-text">{{b.pnrCode}}</span>
+      </div>
+      <div class="meta-item" *ngIf="b.flight">
+        <span class="meta-label">Date</span>
+        <span>{{formatDate(b.flight.departureTime)}}</span>
+      </div>
+      <div class="meta-item" *ngIf="b.flight">
+        <span class="meta-label">Time</span>
+        <span>{{formatTime(b.flight.departureTime)}} → {{formatTime(b.flight.arrivalTime)}}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Total Fare</span>
+        <span class="fare-text">₹{{b.totalFare | number}}</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Passengers</span>
+        <span>{{b.passengers.length || '–'}}</span>
+      </div>
+    </div>
+    <div class="booking-actions">
+      <a [routerLink]="['/booking', b.bookingId]" class="btn btn-secondary btn-sm">View Details</a>
+      <a *ngIf="b.status === 'CONFIRMED'" [routerLink]="['/checkin', b.bookingId]" class="btn btn-primary btn-sm">Web Check-In</a>
+    </div>
+  </div>
+</div>

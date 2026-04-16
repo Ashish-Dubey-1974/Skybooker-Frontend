@@ -1,0 +1,39 @@
+<div class="page-container">
+  <h1 class="page-title">Admin Dashboard</h1>
+
+  <div class="alert alert-error" *ngIf="error">{{ error }}</div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Bookings</div>
+      <div class="stat-value" *ngIf="!loading">{{ totalBookings }}</div>
+      <div class="stat-loading" *ngIf="loading"><div class="spinner-sm"></div></div>
+    </div>
+    <div class="stat-card" style="border-color:#10b981">
+      <div class="stat-label">Revenue (30 days)</div>
+      <div class="stat-value" style="color:#065f46" *ngIf="!loading">₹{{ totalRevenue | number }}</div>
+      <div class="stat-loading" *ngIf="loading"><div class="spinner-sm"></div></div>
+    </div>
+  </div>
+
+  <div class="admin-nav-grid">
+    <a routerLink="/admin/users" class="admin-nav-card card">
+      <div class="nav-icon">👥</div><div class="nav-label">Manage Users</div>
+    </a>
+    <a routerLink="/admin/airlines" class="admin-nav-card card">
+      <div class="nav-icon">✈️</div><div class="nav-label">Airlines</div>
+    </a>
+    <a routerLink="/admin/airports" class="admin-nav-card card">
+      <div class="nav-icon">🏢</div><div class="nav-label">Airports</div>
+    </a>
+    <a routerLink="/admin/bookings" class="admin-nav-card card">
+      <div class="nav-icon">📋</div><div class="nav-label">All Bookings</div>
+    </a>
+    <a routerLink="/admin/payments" class="admin-nav-card card">
+      <div class="nav-icon">💳</div><div class="nav-label">Payments</div>
+    </a>
+    <a routerLink="/admin/analytics" class="admin-nav-card card">
+      <div class="nav-icon">📊</div><div class="nav-label">Analytics</div>
+    </a>
+  </div>
+</div>

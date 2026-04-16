@@ -1,0 +1,14 @@
+.payment-page { max-width: 900px; }
+.payment-layout { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; }
+@media (max-width: 768px) { .payment-layout { grid-template-columns: 1fr; } }
+.section-heading { font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem; }
+.payment-methods { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
+.method-option { display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1.1rem; border: 1.5px solid #e2e8f0; border-radius: 10px; cursor: pointer; font-weight: 500; transition: all 0.15s; }
+.method-option.selected { border-color: #0ea5e9; background: #e0f2fe; }
+.method-option input { accent-color: #0ea5e9; }
+.upi-input { margin-top: 0.75rem; }
+.secure-note { font-size: 0.8rem; color: #64748b; margin-top: 1rem; padding: 0.7rem; background: #f8fafc; border-radius: 8px; }
+.order-row { display: flex; justify-content: space-between; padding: 0.45rem 0; font-size: 0.875rem; color: #475569; }
+.order-total { display: flex; justify-content: space-between; font-size: 1.15rem; font-weight: 800; padding: 0.75rem 0; border-top: 2px solid #e2e8f0; margin-top: 0.5rem; }
+.mono { font-family: monospace; font-size: 0.8rem; }
+.pay-btn { width: 100%; margin-top: 1rem; justify-content: center; font-size: 1rem; padding: 0.8rem; }

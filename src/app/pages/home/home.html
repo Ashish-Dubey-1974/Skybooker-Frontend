@@ -1,0 +1,90 @@
+<div class="home-hero">
+  <div class="hero-content">
+    <h1 class="hero-title">Search. Book. Fly.</h1>
+    <p class="hero-subtitle">Find the best flights at the best prices, powered by SkyBooker.</p>
+
+    <div class="search-card card">
+      <div class="trip-type-tabs">
+        <button class="tab-btn" [class.active]="tripType==='ONE_WAY'" (click)="tripType='ONE_WAY'">One Way</button>
+        <button class="tab-btn" [class.active]="tripType==='ROUND_TRIP'" (click)="tripType='ROUND_TRIP'">Round Trip</button>
+      </div>
+
+      <div class="search-fields">
+        <div class="field-group autocomplete-group">
+          <label class="form-label">From</label>
+          <input class="form-control" type="text" placeholder="City or airport code" [value]="originQuery" (input)="onOriginInput($any($event.target).value)" (blur)="showOriginSug=false" />
+          <div class="suggestions" *ngIf="showOriginSug">
+            <div class="suggestion-item" *ngFor="let a of originSuggestions" (mousedown)="selectOrigin(a)">
+              <strong>{{a.iataCode}}</strong> — {{a.name}}, {{a.city}}
+            </div>
+          </div>
+        </div>
+
+        <button class="swap-btn" (click)="swapRoutes()" title="Swap">⇄</button>
+
+        <div class="field-group autocomplete-group">
+          <label class="form-label">To</label>
+          <input class="form-control" type="text" placeholder="City or airport code" [value]="destQuery" (input)="onDestInput($any($event.target).value)" (blur)="showDestSug=false" />
+          <div class="suggestions" *ngIf="showDestSug">
+            <div class="suggestion-item" *ngFor="let a of destSuggestions" (mousedown)="selectDest(a)">
+              <strong>{{a.iataCode}}</strong> — {{a.name}}, {{a.city}}
+            </div>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="form-label">Departure</label>
+          <input class="form-control" type="date" [(ngModel)]="departureDate" />
+        </div>
+
+        <div class="field-group" *ngIf="tripType==='ROUND_TRIP'">
+          <label class="form-label">Return</label>
+          <input class="form-control" type="date" [(ngModel)]="returnDate" />
+        </div>
+
+        <div class="field-group">
+          <label class="form-label">Passengers</label>
+          <select class="form-control" [(ngModel)]="passengers">
+            <option *ngFor="let n of [1,2,3,4,5,6]" [value]="n">{{n}} Passenger{{n>1?'s':''}}</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="form-label">Class</label>
+          <select class="form-control" [(ngModel)]="seatClass">
+            <option>Economy</option>
+            <option>Business</option>
+            <option>First</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn btn-primary search-btn" (click)="search()">🔍 Search Flights</button>
+    </div>
+  </div>
+</div>
+
+<div class="page-container features-section">
+  <div class="features-grid">
+    <div class="feature-card card">
+      <div class="feature-icon">✈️</div>
+      <h3>Instant Booking</h3>
+      <p>Search and book flights in seconds. Real-time seat availability and instant confirmation.</p>
+    </div>
+    <div class="feature-card card">
+      <div class="feature-icon">🛡️</div>
+      <h3>Secure Payments</h3>
+      <p>Pay securely with card, UPI, net banking, or wallet. PCI-DSS compliant processing.</p>
+    </div>
+    <div class="feature-card card">
+      <div class="feature-icon">📱</div>
+      <h3>E-Ticket & Boarding</h3>
+      <p>Download your e-ticket and boarding pass instantly. Web check-in available 24h before.</p>
+    </div>
+    <div class="feature-card card">
+      <div class="feature-icon">🔔</div>
+      <h3>Real-Time Alerts</h3>
+      <p>Get notified about flight delays, gate changes, and check-in reminders automatically.</p>
+    </div>
+  </div>
+</div>

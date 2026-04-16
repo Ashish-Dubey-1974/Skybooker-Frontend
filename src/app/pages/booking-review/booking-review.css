@@ -1,0 +1,11 @@
+.review-layout { display: grid; grid-template-columns: 1fr 300px; gap: 1.5rem; }
+@media (max-width: 900px) { .review-layout { grid-template-columns: 1fr; } }
+.section-heading { font-size: 0.95rem; font-weight: 700; color: #1e293b; margin-bottom: 0.875rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem; }
+.review-main .card { margin-bottom: 1rem; }
+.flight-summary-row { display: flex; justify-content: space-between; align-items: flex-start; }
+.summary-route { font-size: 1.2rem; font-weight: 700; }
+.summary-meta { font-size: 0.85rem; color: #64748b; margin-top: 0.2rem; }
+.passenger-row { padding: 0.6rem 0; border-bottom: 1px solid #f1f5f9; }
+.pax-meta { font-size: 0.8rem; color: #64748b; margin-top: 0.2rem; }
+.fare-row { display: flex; justify-content: space-between; padding: 0.4rem 0; font-size: 0.875rem; color: #475569; }
+.fare-total { display: flex; justify-content: space-between; padding: 0.75rem 0; font-size: 1.1rem; font-weight: 800; color: #0f172a; border-top: 2px solid #e2e8f0; margin-top: 0.5rem; }

@@ -1,0 +1,104 @@
+<div class="page-container">
+  <h1 class="page-title">Passenger Details</h1>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+
+  <div class="passenger-layout">
+    <div class="passengers-forms">
+      <div class="card passenger-card" *ngFor="let p of passengers; let i=index">
+        <h3 class="passenger-heading">Passenger {{i+1}} — Seat {{p.seatNumber}}</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Title</label>
+            <select class="form-control" [(ngModel)]="p.title" [name]="'title'+i">
+              <option>Mr</option><option>Mrs</option><option>Ms</option><option>Dr</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Passenger Type</label>
+            <select class="form-control" [(ngModel)]="p.passengerType" [name]="'type'+i">
+              <option value="ADULT">Adult (12+)</option>
+              <option value="CHILD">Child (2-11)</option>
+              <option value="INFANT">Infant (&lt;2)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input class="form-control" type="text" [(ngModel)]="p.firstName" [name]="'fn'+i" placeholder="As on passport" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input class="form-control" type="text" [(ngModel)]="p.lastName" [name]="'ln'+i" placeholder="As on passport" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Date of Birth</label>
+            <input class="form-control" type="date" [(ngModel)]="p.dateOfBirth" [name]="'dob'+i" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gender</label>
+            <select class="form-control" [(ngModel)]="p.gender" [name]="'gender'+i">
+              <option value="MALE">Male</option>
+              <option value="FEMALE">Female</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Passport Number</label>
+            <input class="form-control" type="text" [(ngModel)]="p.passportNumber" [name]="'pp'+i" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nationality</label>
+            <input class="form-control" type="text" [(ngModel)]="p.nationality" [name]="'nat'+i" placeholder="e.g. Indian" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Passport Expiry Date</label>
+          <input class="form-control" type="date" [(ngModel)]="p.passportExpiry" [name]="'exp'+i" required />
+        </div>
+      </div>
+
+      <div class="card addons-card">
+        <h3>Add-Ons</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Meal Preference</label>
+            <select class="form-control" [(ngModel)]="mealPreference">
+              <option value="">No Meal</option>
+              <option value="VEG">Vegetarian</option>
+              <option value="NON_VEG">Non-Vegetarian</option>
+              <option value="JAIN">Jain</option>
+              <option value="VEGAN">Vegan</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Extra Baggage (kg)</label>
+            <select class="form-control" [(ngModel)]="extraBaggageKg">
+              <option [value]="0">No extra baggage</option>
+              <option [value]="5">5 kg</option>
+              <option [value]="10">10 kg</option>
+              <option [value]="15">15 kg</option>
+              <option [value]="20">20 kg</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-summary">
+      <div class="card">
+        <h3>Your Seats</h3>
+        <div *ngFor="let s of seats" class="seat-summary-item">
+          <strong>{{s.seatNumber}}</strong> — {{s.seatClass}}
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:1rem" (click)="proceed()" [disabled]="loading">
+          {{loading ? 'Calculating...' : 'Review Booking →'}}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

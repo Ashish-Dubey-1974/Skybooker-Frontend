@@ -1,0 +1,23 @@
+<div class="page-container" style="max-width:800px">
+  <a [routerLink]="['/airline/flights']" class="back-link">← Manage Flights</a>
+  <h1 class="page-title">Flight Revenue</h1>
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+  <ng-container *ngIf="revenue && !loading">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-label">Total Revenue</div><div class="stat-value">₹{{revenue.totalRevenue | number}}</div></div>
+      <div class="stat-card" style="border-color:#10b981"><div class="stat-label">Total Bookings</div><div class="stat-value" style="color:#065f46">{{revenue.totalBookings}}</div></div>
+      <div class="stat-card" style="border-color:#f59e0b"><div class="stat-label">Seat Utilisation</div><div class="stat-value" style="color:#92400e">{{revenue.seatUtilisationPercent | number:'1.0-1'}}%</div></div>
+      <div class="stat-card" style="border-color:#a78bfa"><div class="stat-label">Booked Seats</div><div class="stat-value" style="color:#5b21b6">{{revenue.bookedSeats}} / {{revenue.totalSeats}}</div></div>
+    </div>
+    <div class="card">
+      <h3 class="section-heading">Revenue by Class</h3>
+      <div class="revenue-class-row" *ngFor="let cls of getClassKeys()">
+        <span class="class-name">{{cls}}</span>
+        <div class="revenue-bar-wrap">
+          <div class="revenue-bar" [style.width.%]="(revenue!.revenueByClass[cls] / revenue!.totalRevenue) * 100"></div>
+        </div>
+        <span class="class-amount">₹{{revenue!.revenueByClass[cls] | number}}</span>
+      </div>
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,48 @@
+<div class="page-container">
+  <h1 class="page-title">Platform Analytics</h1>
+  <div class="filter-bar">
+    <div class="form-group" style="margin:0">
+      <label class="form-label">From</label>
+      <input class="form-control" type="date" [(ngModel)]="fromDate" (change)="load()" />
+    </div>
+    <div class="form-group" style="margin:0">
+      <label class="form-label">To</label>
+      <input class="form-control" type="date" [(ngModel)]="toDate" (change)="load()" />
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Total Bookings</div><div class="stat-value">{{bookings.length}}</div></div>
+    <div class="stat-card" style="border-color:#10b981"><div class="stat-label">Confirmed</div><div class="stat-value" style="color:#065f46">{{confirmedBookings}}</div></div>
+    <div class="stat-card" style="border-color:#ef4444"><div class="stat-label">Cancelled</div><div class="stat-value" style="color:#991b1b">{{cancelledBookings}}</div></div>
+    <div class="stat-card" style="border-color:#a78bfa"><div class="stat-label">Completed</div><div class="stat-value" style="color:#5b21b6">{{completedBookings}}</div></div>
+    <div class="stat-card" style="border-color:#f59e0b"><div class="stat-label">Pending</div><div class="stat-value" style="color:#92400e">{{pendingBookings}}</div></div>
+    <div class="stat-card" style="border-color:#0ea5e9"><div class="stat-label">Revenue (Period)</div><div class="stat-value" style="color:#0369a1">₹{{revenue | number}}</div></div>
+  </div>
+
+  <div class="card">
+    <h3 class="section-heading">Booking Status Breakdown</h3>
+    <div *ngIf="bookings.length > 0">
+      <div class="bar-row" *ngFor="let item of [
+        {label:'Confirmed', count: confirmedBookings, color:'#10b981'},
+        {label:'Cancelled', count: cancelledBookings, color:'#ef4444'},
+        {label:'Completed', count: completedBookings, color:'#8b5cf6'},
+        {label:'Pending', count: pendingBookings, color:'#f59e0b'}
+      ]">
+        <span class="bar-label">{{item.label}}</span>
+        <div class="bar-track">
+          <div class="bar-fill" [style.width.%]="(item.count / bookings.length) * 100" [style.background]="item.color"></div>
+        </div>
+        <span class="bar-count">{{item.count}}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" *ngIf="getTopRoutes().length > 0">
+    <h3 class="section-heading">Top 5 Routes</h3>
+    <div class="route-row" *ngFor="let r of getTopRoutes(); let i=index">
+      <span class="route-rank">#{{i+1}}</span>
+      <span class="route-name">{{r.route}}</span>
+      <span class="route-count">{{r.count}} booking{{r.count !== 1 ? 's' : ''}}</span>
+    </div>
+  </div>
+</div>

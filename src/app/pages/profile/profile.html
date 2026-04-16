@@ -1,0 +1,58 @@
+<div class="page-container" style="max-width:680px">
+  <h1 class="page-title">Your Profile</h1>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+  <div class="alert alert-success" *ngIf="success">{{success}}</div>
+
+  <ng-container *ngIf="currentUser$ | async as user">
+    <div class="profile-header card">
+      <div class="avatar-large">{{user.fullName.charAt(0).toUpperCase()}}</div>
+      <div>
+        <h2 class="user-name">{{user.fullName}}</h2>
+        <div class="user-email">{{user.email}}</div>
+        <span class="badge" [ngClass]="user.role === 'ADMIN' ? 'badge-danger' : user.role === 'AIRLINE_STAFF' ? 'badge-warning' : 'badge-info'">{{user.role.replace('_',' ')}}</span>
+      </div>
+    </div>
+
+    <div class="card" *ngIf="!editMode">
+      <h3 class="section-heading">Personal Details</h3>
+      <div class="detail-row"><span>Full Name</span><span>{{user.fullName}}</span></div>
+      <div class="detail-row"><span>Email</span><span>{{user.email}}</span></div>
+      <div class="detail-row" *ngIf="user.passportNumber"><span>Passport</span><span>{{user.passportNumber}}</span></div>
+      <div class="detail-row" *ngIf="user.nationality"><span>Nationality</span><span>{{user.nationality}}</span></div>
+      <button class="btn btn-secondary btn-sm" style="margin-top:1rem" (click)="editMode=true">✏️ Edit Profile</button>
+    </div>
+
+    <div class="card" *ngIf="editMode">
+      <h3 class="section-heading">Edit Profile</h3>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input class="form-control" type="text" [(ngModel)]="editData.fullName" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Passport Number</label>
+          <input class="form-control" type="text" [(ngModel)]="editData.passportNumber" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Nationality</label>
+          <input class="form-control" type="text" [(ngModel)]="editData.nationality" />
+        </div>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary btn-sm" (click)="saveProfile()" [disabled]="loading">{{loading ? 'Saving...' : 'Save'}}</button>
+        <button class="btn btn-secondary btn-sm" (click)="editMode=false">Cancel</button>
+      </div>
+    </div>
+
+    <div class="card quick-links">
+      <h3 class="section-heading">Quick Links</h3>
+      <div class="links-grid">
+        <a *ngIf="user.role==='PASSENGER'" routerLink="/my-bookings" class="quick-link">📋 My Bookings</a>
+        <a *ngIf="user.role==='PASSENGER'" routerLink="/notifications" class="quick-link">🔔 Notifications</a>
+        <a *ngIf="user.role==='AIRLINE_STAFF'" routerLink="/airline/dashboard" class="quick-link">✈ Airline Dashboard</a>
+        <a *ngIf="user.role==='ADMIN'" routerLink="/admin/dashboard" class="quick-link">⚙️ Admin Dashboard</a>
+        <button class="quick-link danger" (click)="logout()">🚪 Logout</button>
+      </div>
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,30 @@
+<div class="page-container" style="max-width:720px">
+  <div class="notif-header">
+    <h1 class="page-title" style="margin:0">Notifications
+      <span class="unread-badge" *ngIf="unreadCount > 0">{{unreadCount}}</span>
+    </h1>
+    <button class="btn btn-secondary btn-sm" *ngIf="unreadCount > 0" (click)="markAllRead()">Mark all read</button>
+  </div>
+
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div class="empty-state" *ngIf="!loading && notifications.length === 0">
+    <div class="empty-state-icon">🔔</div>
+    <h3>No notifications</h3>
+    <p>You're all caught up!</p>
+  </div>
+
+  <div *ngFor="let n of notifications" class="notif-item" [class.unread]="!n.isRead" (click)="markRead(n)">
+    <div class="notif-icon">{{getTypeIcon(n.type)}}</div>
+    <div class="notif-body">
+      <div class="notif-title">{{n.title}}</div>
+      <div class="notif-message">{{n.message}}</div>
+      <div class="notif-meta">
+        <span>{{formatDate(n.sentAt)}}</span>
+        <span class="notif-channel">{{n.channel}}</span>
+        <a *ngIf="n.relatedBookingId" [routerLink]="['/booking', n.relatedBookingId]" class="notif-link" (click)="$event.stopPropagation()">View Booking →</a>
+      </div>
+    </div>
+    <button class="delete-btn" (click)="$event.stopPropagation(); delete(n)" title="Delete">✕</button>
+  </div>
+</div>

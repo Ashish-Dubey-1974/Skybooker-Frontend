@@ -1,0 +1,51 @@
+<div class="page-container">
+  <div class="page-header">
+    <div>
+      <a [routerLink]="['/airline/flights']" class="back-link">← Manage Flights</a>
+      <h1 class="page-title" style="margin:0">Seat Configuration</h1>
+    </div>
+    <button class="btn btn-primary" (click)="showForm=!showForm">+ Add Seats</button>
+  </div>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+  <div class="alert alert-success" *ngIf="success">{{success}}</div>
+
+  <div class="card form-panel" *ngIf="showForm">
+    <h3 class="section-heading">Generate Seats in Bulk</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Seat Class</label>
+        <select class="form-control" [(ngModel)]="bulkForm.seatClass">
+          <option>Economy</option><option>Business</option><option>First</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Rows</label><input class="form-control" type="number" [(ngModel)]="bulkForm.rows" min="1" max="50" /></div>
+      <div class="form-group"><label class="form-label">Columns</label><input class="form-control" [(ngModel)]="bulkForm.columns" placeholder="ABCDEF" /></div>
+      <div class="form-group"><label class="form-label">Price Multiplier</label><input class="form-control" type="number" [(ngModel)]="bulkForm.priceMultiplier" step="0.1" min="0.5" max="5" /></div>
+    </div>
+    <p class="form-hint">New seats are appended after existing rows, so Economy, Business, and First can be generated separately without duplicate seat numbers.</p>
+    <button class="btn btn-primary" (click)="generateBulkSeats()">Generate {{bulkForm.rows * bulkForm.columns.length}} Seats</button>
+  </div>
+
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+
+  <div *ngFor="let cls of classGroups" class="card class-section">
+    <h3 class="section-heading">{{cls}} — {{getByClass(cls).length}} seats</h3>
+    <div class="seats-stats">
+      <span>Available: {{getByClass(cls).filter(s=>s.status==='AVAILABLE').length}}</span>
+      <span>Held: {{getByClass(cls).filter(s=>s.status==='HELD').length}}</span>
+      <span>Confirmed: {{getByClass(cls).filter(s=>s.status==='CONFIRMED').length}}</span>
+    </div>
+    <div class="seats-mini-grid">
+      <div *ngFor="let seat of getByClass(cls).slice(0,50)" class="seat-mini"
+           [class.avail]="seat.status==='AVAILABLE'" [class.held]="seat.status==='HELD'" [class.booked]="seat.status==='CONFIRMED'">
+        {{seat.seatNumber}}
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && seats.length === 0">
+    <div class="empty-state-icon">💺</div>
+    <h3>No seats configured</h3>
+    <p>Use the "Add Seats" button to configure the seat map.</p>
+  </div>
+</div>

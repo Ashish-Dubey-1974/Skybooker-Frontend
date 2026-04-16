@@ -1,0 +1,6 @@
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.section-heading { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.875rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem; }
+.form-panel { margin-bottom: 1.5rem; }
+.action-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.action-td { display: flex; gap: 0.3rem; }
+.mono { font-family: monospace; font-weight: 700; }

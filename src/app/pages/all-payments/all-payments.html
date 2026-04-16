@@ -1,0 +1,38 @@
+<div class="page-container">
+  <h1 class="page-title">All Payments</h1>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+  <div class="alert alert-success" *ngIf="success">{{success}}</div>
+  <div class="stats-grid" style="margin-bottom:1.5rem">
+    <div class="stat-card"><div class="stat-label">Total Payments</div><div class="stat-value">{{filtered.length}}</div></div>
+    <div class="stat-card" style="border-color:#10b981"><div class="stat-label">Total Revenue</div><div class="stat-value" style="color:#065f46">₹{{totalRevenue | number}}</div></div>
+  </div>
+  <div class="filter-bar">
+    <select class="form-control" [(ngModel)]="filterStatus" (change)="applyFilter()" style="max-width:180px">
+      <option value="">All Statuses</option>
+      <option value="PENDING">Pending</option>
+      <option value="PAID">Paid</option>
+      <option value="FAILED">Failed</option>
+      <option value="REFUNDED">Refunded</option>
+    </select>
+  </div>
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="table-wrapper" *ngIf="!loading">
+    <table>
+      <thead><tr><th>Payment ID</th><th>Booking</th><th>Amount</th><th>Mode</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let p of filtered">
+          <td class="mono">{{p.paymentId.substring(0,8)}}...</td>
+          <td class="mono">{{p.bookingId.substring(0,8)}}...</td>
+          <td><strong>₹{{p.amount | number}}</strong></td>
+          <td>{{p.paymentMode}}</td>
+          <td><span class="badge" [ngClass]="getStatusClass(p.status)">{{p.status}}</span></td>
+          <td>{{p.paidAt ? formatDate(p.paidAt) : '–'}}</td>
+          <td class="action-td">
+            <button class="btn btn-secondary btn-sm" (click)="downloadReceipt(p)">Receipt</button>
+            <button *ngIf="p.status === 'PAID'" class="btn btn-warning btn-sm" (click)="refund(p)">Refund</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

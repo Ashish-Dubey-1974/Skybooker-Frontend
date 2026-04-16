@@ -1,0 +1,30 @@
+.seat-layout { display: grid; grid-template-columns: 1fr 260px; gap: 1.25rem; }
+@media (max-width: 900px) { .seat-layout { grid-template-columns: 1fr; } }
+.seat-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+.tab-btn { padding: 0.35rem 0.85rem; border-radius: 20px; border: 1.5px solid #e2e8f0; background: white; font-weight: 600; font-size: 0.8rem; cursor: pointer; color: #475569; }
+.tab-btn.active { background: #0ea5e9; color: white; border-color: #0ea5e9; }
+.hold-timer { font-size: 0.875rem; font-weight: 600; color: #f59e0b; background: #fef3c7; padding: 0.3rem 0.75rem; border-radius: 20px; }
+.seat-map-container { overflow-x: auto; }
+.col-labels { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; padding-left: 28px; }
+.seat-btn-label { width: 36px; text-align: center; font-size: 0.72rem; color: #94a3b8; font-weight: 600; }
+.seat-row { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; }
+.seat-row-num { width: 24px; font-size: 0.72rem; color: #94a3b8; text-align: center; flex-shrink: 0; }
+.seat-aisle { width: 20px; flex-shrink: 0; }
+.seat-btn { width: 36px; height: 34px; border-radius: 6px 6px 2px 2px; border: 1.5px solid transparent; font-size: 0.62rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.1s; padding: 0; }
+.seat-available { background: #d1fae5; border-color: #10b981; color: #065f46; }
+.seat-available:hover { background: #10b981; color: white; transform: scale(1.06); }
+.seat-held { background: #fef3c7; border-color: #f59e0b; color: #92400e; cursor: not-allowed; }
+.seat-confirmed { background: #fee2e2; border-color: #ef4444; color: #991b1b; cursor: not-allowed; }
+.seat-selected { background: #0ea5e9; border-color: #0369a1; color: white; }
+.seat-empty { width: 36px; height: 34px; visibility: hidden; }
+.seat-legend { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; font-size: 0.8rem; color: #475569; }
+.legend-item { display: flex; align-items: center; gap: 0.3rem; }
+.legend-dot { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid; }
+.legend-dot.available { background: #d1fae5; border-color: #10b981; }
+.legend-dot.held { background: #fef3c7; border-color: #f59e0b; }
+.legend-dot.confirmed { background: #fee2e2; border-color: #ef4444; }
+.legend-dot.selected { background: #0ea5e9; border-color: #0369a1; }
+.seat-sidebar .card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem; }
+.no-seats { color: #94a3b8; font-size: 0.875rem; }
+.selected-seat-item { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid #f1f5f9; font-size: 0.875rem; }
+.seat-features { display: flex; gap: 0.2rem; }

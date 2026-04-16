@@ -1,0 +1,91 @@
+<section class="auth-page">
+  <div class="auth-panel">
+    <h1>Create your account</h1>
+    <p>Sign up and start managing your travels with SkyBooker.</p>
+
+    <!-- Error/success banners — visible ABOVE the form -->
+    <div class="alert alert-error" *ngIf="error" role="alert">
+      <span class="alert-icon">⚠️</span> {{ error }}
+    </div>
+    <div class="alert alert-success" *ngIf="success" role="alert">
+      <span class="alert-icon">✅</span> {{ success }}
+    </div>
+
+    <form #registerForm="ngForm" (ngSubmit)="submit(registerForm)">
+
+      <label>
+        Full name <span class="required">*</span>
+        <input type="text" name="fullName" [(ngModel)]="registerData.fullName" required
+               placeholder="Enter your full name" />
+      </label>
+
+      <label>
+        Email <span class="required">*</span>
+        <input type="email" name="email" [(ngModel)]="registerData.email" required
+               placeholder="you@example.com" />
+      </label>
+
+      <label>
+        Phone
+        <input type="tel" name="phone" [(ngModel)]="registerData.phone"
+               placeholder="e.g. 9876543210" />
+      </label>
+
+      <label>
+        Nationality
+        <input type="text" name="nationality" [(ngModel)]="registerData.nationality"
+               placeholder="e.g. Indian" />
+      </label>
+
+      <label>
+        Password <span class="required">*</span>
+        <div class="input-with-toggle">
+          <input [type]="showPassword ? 'text' : 'password'" name="password"
+                 [(ngModel)]="registerData.password" required minlength="8"
+                 placeholder="Minimum 8 characters" />
+          <button type="button" class="toggle-btn" (click)="showPassword = !showPassword">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
+      </label>
+
+      <label>
+        Confirm password <span class="required">*</span>
+        <div class="input-with-toggle">
+          <input [type]="showConfirm ? 'text' : 'password'" name="confirmPassword"
+                 [(ngModel)]="registerData.confirmPassword" required
+                 placeholder="Re-enter your password" />
+          <button type="button" class="toggle-btn" (click)="showConfirm = !showConfirm">
+            {{ showConfirm ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        <span class="field-hint match-hint"
+              *ngIf="registerData.confirmPassword && registerData.password !== registerData.confirmPassword">
+          ❌ Passwords do not match
+        </span>
+        <span class="field-hint match-ok"
+              *ngIf="registerData.confirmPassword && registerData.password === registerData.confirmPassword && registerData.confirmPassword.length > 0">
+          ✅ Passwords match
+        </span>
+      </label>
+
+      <button type="submit" [disabled]="isLoading" class="button primary">
+        {{ isLoading ? 'Creating account...' : 'Create Account' }}
+      </button>
+    </form>
+
+    <div class="auth-divider"><span>or</span></div>
+
+    <app-google-auth-button
+      text="signup_with"
+      (credential)="handleGoogleCredential($event)"
+      (unavailable)="handleGoogleUnavailable($event)">
+    </app-google-auth-button>
+    <p class="google-status" *ngIf="isGoogleLoading">Continuing with Google...</p>
+
+    <div class="auth-footer">
+      <span>Already have an account?</span>
+      <a routerLink="/login">Sign in</a>
+    </div>
+  </div>
+</section>

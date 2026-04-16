@@ -1,0 +1,61 @@
+<div class="page-container" style="max-width:900px">
+  <a routerLink="/my-bookings" class="back-link">← My Bookings</a>
+  <h1 class="page-title">Web Check-In</h1>
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+  <div class="alert alert-success" *ngIf="success">{{success}} <a routerLink="/my-bookings">Go to bookings →</a></div>
+
+  <ng-container *ngIf="!loading && booking && !success">
+    <div class="alert alert-info" *ngIf="!isCheckinOpen()">
+      Web check-in is available from 24 hours to 1 hour before departure.
+    </div>
+
+    <ng-container *ngIf="isCheckinOpen()">
+      <div class="checkin-layout">
+        <div>
+          <div class="card">
+            <h3 class="section-heading">Select Passenger to Check In</h3>
+            <div *ngFor="let p of passengers" class="passenger-checkin-row"
+                 [class.selected]="selectedPassengerId === p.passengerId"
+                 (click)="selectedPassengerId = p.passengerId">
+              <div>
+                <strong>{{p.title}} {{p.firstName}} {{p.lastName}}</strong>
+                <div class="pax-meta">Current seat: <strong>{{p.seatNumber || 'Not assigned'}}</strong></div>
+              </div>
+              <span class="badge badge-success" *ngIf="p.checkedIn">Checked In</span>
+              <span class="badge badge-neutral" *ngIf="!p.checkedIn">Not checked in</span>
+            </div>
+          </div>
+
+          <div class="card" *ngIf="selectedPassengerId">
+            <h3 class="section-heading">Select New Seat (optional)</h3>
+            <div class="seat-map-mini">
+              <div class="seat-row" *ngFor="let row of rows">
+                <span class="seat-row-num">{{row}}</span>
+                <button *ngFor="let col of columns.slice(0,3)" [class]="getSeatClass(getSeat(row,col))" (click)="selectSeat(getSeat(row,col))" [disabled]="!getSeat(row,col) || getSeat(row,col)!.status !== 'AVAILABLE'">{{row}}{{col}}</button>
+                <span class="seat-aisle"></span>
+                <button *ngFor="let col of columns.slice(3)" [class]="getSeatClass(getSeat(row,col))" (click)="selectSeat(getSeat(row,col))" [disabled]="!getSeat(row,col) || getSeat(row,col)!.status !== 'AVAILABLE'">{{row}}{{col}}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="checkin-sidebar">
+          <div class="card">
+            <h3 class="section-heading">Check-In Summary</h3>
+            <div *ngIf="selectedPassengerId" class="summary-item">
+              <span>Passenger</span>
+              <strong>{{passengers.find(p => p.passengerId === selectedPassengerId)?.firstName}} {{passengers.find(p => p.passengerId === selectedPassengerId)?.lastName}}</strong>
+            </div>
+            <div *ngIf="newSeat" class="summary-item">
+              <span>New Seat</span><strong>{{newSeat.seatNumber}} — {{newSeat.seatClass}}</strong>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:1rem" (click)="checkIn()" [disabled]="!selectedPassengerId || checkingIn">
+              {{checkingIn ? 'Checking In...' : '✈ Confirm Check-In'}}
+            </button>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</div>

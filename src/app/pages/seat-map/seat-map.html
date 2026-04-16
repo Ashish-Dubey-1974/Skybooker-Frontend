@@ -1,0 +1,73 @@
+<div class="page-container">
+  <h1 class="page-title">Select Your Seats</h1>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+
+  <div class="seat-layout">
+    <div class="seat-panel card">
+      <div class="seat-controls">
+        <div class="seat-class-filter">
+          <button *ngFor="let cls of getClassSections()" class="tab-btn" [class.active]="filterClass===cls" (click)="filterClass=cls">{{cls}}</button>
+        </div>
+        <div class="hold-timer" *ngIf="selectedSeats.length > 0">
+          ⏱ Hold expires: {{formatTimer()}}
+        </div>
+      </div>
+
+      <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div> Loading seat map...</div>
+
+      <div *ngIf="!loading && seats.length > 0" class="seat-map-container">
+        <div class="col-labels">
+          <span class="seat-row-num"></span>
+          <span class="seat-btn-label" *ngFor="let c of columns.slice(0,3)">{{c}}</span>
+          <span class="seat-aisle"></span>
+          <span class="seat-btn-label" *ngFor="let c of columns.slice(3)">{{c}}</span>
+        </div>
+        <div class="seat-row" *ngFor="let row of rows">
+          <span class="seat-row-num">{{row}}</span>
+          <ng-container *ngFor="let col of columns.slice(0,3)">
+            <button [class]="getSeatClass(getSeat(row,col))" (click)="toggleSeat(getSeat(row,col))" [disabled]="!getSeat(row,col) || getSeat(row,col)!.status !== 'AVAILABLE' && !selectedSeats.includes(getSeat(row,col)!)" [title]="getSeat(row,col) ? row+col+' — '+getSeat(row,col)!.seatClass+' — '+getSeat(row,col)!.status : ''">
+              {{getSeat(row,col) ? row+''+col : ''}}
+            </button>
+          </ng-container>
+          <span class="seat-aisle"></span>
+          <ng-container *ngFor="let col of columns.slice(3)">
+            <button [class]="getSeatClass(getSeat(row,col))" (click)="toggleSeat(getSeat(row,col))" [disabled]="!getSeat(row,col) || getSeat(row,col)!.status !== 'AVAILABLE' && !selectedSeats.includes(getSeat(row,col)!)" [title]="getSeat(row,col) ? row+col+' — '+getSeat(row,col)!.seatClass+' — '+getSeat(row,col)!.status : ''">
+              {{getSeat(row,col) ? row+''+col : ''}}
+            </button>
+          </ng-container>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="!loading && seats.length === 0">
+        <div class="empty-state-icon">Seat</div>
+        <h3>No seats configured for this flight</h3>
+        <p>Open Airline Dashboard, go to this flight's Seat Configuration, and add seats first.</p>
+      </div>
+
+      <div class="seat-legend">
+        <span class="legend-item"><span class="legend-dot available"></span> Available</span>
+        <span class="legend-item"><span class="legend-dot held"></span> Held</span>
+        <span class="legend-item"><span class="legend-dot confirmed"></span> Booked</span>
+        <span class="legend-item"><span class="legend-dot selected"></span> Selected</span>
+      </div>
+    </div>
+
+    <div class="seat-sidebar">
+      <div class="card">
+        <h3>Selected Seats ({{selectedSeats.length}}/{{passengerCount}})</h3>
+        <div class="no-seats" *ngIf="selectedSeats.length === 0">Click available seats to select</div>
+        <div class="selected-seat-item" *ngFor="let s of selectedSeats">
+          <strong>{{s.seatNumber}}</strong> — {{s.seatClass}}
+          <span class="seat-features">
+            <span *ngIf="s.isWindow">🪟</span>
+            <span *ngIf="s.isAisle">🚶</span>
+            <span *ngIf="s.hasExtraLegroom">📏</span>
+          </span>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:1rem" (click)="proceed()" [disabled]="selectedSeats.length !== passengerCount">
+          Continue to Passenger Details →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

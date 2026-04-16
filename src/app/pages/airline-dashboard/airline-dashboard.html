@@ -1,0 +1,38 @@
+<div class="page-container">
+  <h1 class="page-title">Airline Dashboard</h1>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Total Flights</div><div class="stat-value">{{totalFlights}}</div></div>
+    <div class="stat-card" style="border-color:#10b981"><div class="stat-label">Active Flights</div><div class="stat-value" style="color:#065f46">{{activeFlights}}</div></div>
+    <div class="stat-card" style="border-color:#f59e0b"><div class="stat-label">Seats Available</div><div class="stat-value" style="color:#92400e">{{totalSeats}}</div></div>
+  </div>
+  <div class="dashboard-actions">
+    <a routerLink="/airline/flights" class="btn btn-primary">✈ Manage Flights</a>
+  </div>
+  <div class="card">
+    <h3 class="section-heading">Recent Flights</h3>
+    <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+    <div class="table-wrapper" *ngIf="!loading">
+      <table>
+        <thead><tr><th>Flight</th><th>Route</th><th>Departure</th><th>Status</th><th>Seats</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let f of flights.slice(0,10)">
+            <td><strong>{{f.flightNumber}}</strong></td>
+            <td>{{f.originAirportCode}} → {{f.destinationAirportCode}}</td>
+            <td>{{formatDate(f.departureTime)}} {{formatTime(f.departureTime)}}</td>
+            <td><span class="badge" [ngClass]="statusBadge(f.status)">{{f.status}}</span></td>
+            <td>{{f.availableSeats}}</td>
+            <td>
+              <a [routerLink]="['/airline/flights', f.flightId, 'seats']" class="btn btn-secondary btn-sm">Seats</a>
+              <a [routerLink]="['/airline/flights', f.flightId, 'manifest']" class="btn btn-secondary btn-sm">Manifest</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="empty-state" *ngIf="!loading && flights.length === 0">
+      <h3>No flights found</h3>
+      <p>Use Manage Flights to add a flight. New flights start with SCHEDULED status.</p>
+    </div>
+  </div>
+</div>

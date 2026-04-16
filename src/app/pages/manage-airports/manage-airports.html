@@ -1,0 +1,49 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1 class="page-title" style="margin:0">Manage Airports</h1>
+    <button class="btn btn-primary" (click)="showForm=true;editAirport=null">+ New Airport</button>
+  </div>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+  <div class="alert alert-success" *ngIf="success">{{success}}</div>
+  <div class="card form-panel" *ngIf="showForm">
+    <h3 class="section-heading">{{editAirport ? 'Edit Airport' : 'New Airport'}}</h3>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Name</label><input class="form-control" [(ngModel)]="form.name" /></div>
+      <div class="form-group"><label class="form-label">IATA Code</label><input class="form-control" [(ngModel)]="form.iataCode" maxlength="3" /></div>
+      <div class="form-group"><label class="form-label">ICAO Code</label><input class="form-control" [(ngModel)]="form.icaoCode" maxlength="4" /></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">City</label><input class="form-control" [(ngModel)]="form.city" /></div>
+      <div class="form-group"><label class="form-label">Country</label><input class="form-control" [(ngModel)]="form.country" /></div>
+      <div class="form-group"><label class="form-label">Timezone</label><input class="form-control" [(ngModel)]="form.timezone" placeholder="e.g. Asia/Kolkata" /></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Latitude</label><input class="form-control" type="number" [(ngModel)]="form.latitude" step="0.0001" /></div>
+      <div class="form-group"><label class="form-label">Longitude</label><input class="form-control" type="number" [(ngModel)]="form.longitude" step="0.0001" /></div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-primary" (click)="save()">Save</button>
+      <button class="btn btn-secondary" (click)="showForm=false">Cancel</button>
+    </div>
+  </div>
+  <div class="filter-bar">
+    <input class="form-control" type="text" [(ngModel)]="searchQuery" (input)="applyFilter()" placeholder="Search by name, IATA, or city..." style="max-width:320px" />
+    <span style="font-size:0.875rem;color:#64748b">{{filtered.length}} airports</span>
+  </div>
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="table-wrapper" *ngIf="!loading">
+    <table>
+      <thead><tr><th>IATA</th><th>Name</th><th>City</th><th>Country</th><th>Timezone</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let a of filtered">
+          <td><strong class="mono">{{a.iataCode}}</strong></td>
+          <td>{{a.name}}</td>
+          <td>{{a.city}}</td>
+          <td>{{a.country}}</td>
+          <td>{{a.timezone}}</td>
+          <td><button class="btn btn-secondary btn-sm" (click)="edit(a)">Edit</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+# Node modules
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Angular cache
+.angular/
+
+# Environment files (optional if sensitive)
+src/environments/environment*.ts
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Package lock (optional - generally KEEP it)
+# package-lock.json
+
+# Coverage
+coverage/
+
+# Temporary files
+tmp/
+temp/

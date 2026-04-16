@@ -1,0 +1,50 @@
+<div class="page-container payment-page">
+  <h1 class="page-title">Complete Payment</h1>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+
+  <div class="payment-layout">
+    <div class="payment-main">
+      <div class="card">
+        <h3 class="section-heading">Select Payment Method</h3>
+        <div class="payment-methods">
+          <label class="method-option" [class.selected]="paymentMode==='CARD'">
+            <input type="radio" name="pm" value="CARD" [(ngModel)]="paymentMode" /> Credit / Debit Card
+          </label>
+          <label class="method-option" [class.selected]="paymentMode==='UPI'">
+            <input type="radio" name="pm" value="UPI" [(ngModel)]="paymentMode" /> UPI
+          </label>
+          <label class="method-option" [class.selected]="paymentMode==='NETBANKING'">
+            <input type="radio" name="pm" value="NETBANKING" [(ngModel)]="paymentMode" /> Net Banking
+          </label>
+          <label class="method-option" [class.selected]="paymentMode==='WALLET'">
+            <input type="radio" name="pm" value="WALLET" [(ngModel)]="paymentMode" /> Wallet
+          </label>
+        </div>
+
+        <div *ngIf="paymentMode==='UPI'" class="upi-input">
+          <div class="form-group">
+            <label class="form-label">UPI ID</label>
+            <input class="form-control" type="text" [(ngModel)]="upiId" placeholder="yourname@upi" />
+          </div>
+        </div>
+
+        <div class="secure-note">Mock gateway: no real money is charged. Payment is recorded in the database.</div>
+      </div>
+    </div>
+
+    <div class="payment-sidebar">
+      <div class="card" *ngIf="booking">
+        <h3 class="section-heading">Order Summary</h3>
+        <div class="order-row"><span>Booking ID</span><span class="mono">{{booking.bookingId.substring(0,8)}}...</span></div>
+        <div class="order-row"><span>Base Fare</span><span>₹{{booking.baseFare | number}}</span></div>
+        <div class="order-row"><span>Taxes & Fees</span><span>₹{{booking.taxes | number}}</span></div>
+        <div class="order-row" *ngIf="booking.ancillaryCharges > 0"><span>Ancillaries</span><span>₹{{booking.ancillaryCharges | number}}</span></div>
+        <div class="order-total"><span>Total</span><span>₹{{booking.totalFare | number}}</span></div>
+        <button class="btn btn-primary pay-btn" (click)="pay()" [disabled]="loading">
+          {{loading ? 'Processing mock payment...' : 'Pay ₹' + (booking.totalFare | number)}}
+        </button>
+      </div>
+      <div class="loading-spinner" *ngIf="!booking && !error"><div class="spinner"></div></div>
+    </div>
+  </div>
+</div>

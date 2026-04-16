@@ -1,0 +1,6 @@
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.section-heading { font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem; }
+.form-panel { margin-bottom: 1.5rem; }
+.action-row { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+.status-select { border: 1px solid #e2e8f0; border-radius: 6px; padding: 0.25rem 0.5rem; font-size: 0.8rem; background: white; }
+.action-td { display: flex; gap: 0.3rem; flex-wrap: wrap; }

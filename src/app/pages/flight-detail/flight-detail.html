@@ -1,0 +1,75 @@
+<div class="page-container">
+  <a routerLink="/flights" class="back-link">← Back to results</a>
+
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div> Loading...</div>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+
+  <ng-container *ngIf="flight && !loading">
+    <div class="card flight-hero-card">
+      <div class="flight-hero-header">
+        <div>
+          <h1 class="route-heading">{{flight.originAirportCode}} → {{flight.destinationAirportCode}}</h1>
+          <p class="route-sub">{{flight.originCity}} to {{flight.destinationCity}}</p>
+          <p class="flight-date">{{formatDate(flight.departureTime)}}</p>
+        </div>
+        <div class="status-area">
+          <span class="badge badge-success" *ngIf="flight.status==='ON_TIME'">On Time</span>
+          <span class="badge badge-warning" *ngIf="flight.status==='DELAYED'">Delayed</span>
+          <span class="badge badge-danger" *ngIf="flight.status==='CANCELLED'">Cancelled</span>
+        </div>
+      </div>
+      <div class="flight-timeline">
+        <div class="tl-point">
+          <div class="tl-time">{{formatTime(flight.departureTime)}}</div>
+          <div class="tl-code">{{flight.originAirportCode}}</div>
+          <div class="tl-name">{{flight.originAirportName}}</div>
+        </div>
+        <div class="tl-middle">
+          <div class="tl-line"></div>
+          <div class="tl-duration">✈ {{formatDuration(flight.durationMinutes)}}</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-point">
+          <div class="tl-time">{{formatTime(flight.arrivalTime)}}</div>
+          <div class="tl-code">{{flight.destinationAirportCode}}</div>
+          <div class="tl-name">{{flight.destinationAirportName}}</div>
+        </div>
+      </div>
+      <div class="flight-info-chips">
+        <span class="chip">🛩 {{flight.aircraftType}}</span>
+        <span class="chip">✈ {{flight.airlineName}}</span>
+        <span class="chip">🔖 {{flight.flightNumber}}</span>
+        <span class="chip">💺 {{flight.availableSeats}} seats available</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Choose Your Fare Class</h2>
+    <div class="fare-classes-grid">
+      <div class="fare-class-card card" *ngFor="let cls of getClassKeys()"
+           [class.selected]="selectedClass === cls"
+           (click)="selectClass(cls)">
+        <div class="fare-class-name">{{cls}}</div>
+        <div class="fare-class-price">₹{{flight.fareClasses[cls].price | number}}</div>
+        <ul class="fare-features">
+          <li>🧳 {{flight.fareClasses[cls].baggageAllowance}}kg baggage</li>
+          <li>{{flight.fareClasses[cls].isRefundable ? '✅ Refundable' : '❌ Non-refundable'}}</li>
+          <li>{{flight.fareClasses[cls].availableSeats}} seats left</li>
+          <li *ngIf="flight.fareClasses[cls].cancellationFeePercent > 0">
+            {{flight.fareClasses[cls].cancellationFeePercent}}% cancellation fee
+          </li>
+        </ul>
+        <div class="selected-check" *ngIf="selectedClass === cls">✓ Selected</div>
+      </div>
+    </div>
+
+    <div class="proceed-bar">
+      <div class="proceed-summary">
+        <span>Selected: <strong>{{selectedClass}}</strong></span>
+        <span *ngIf="flight.fareClasses[selectedClass]">
+          ₹{{flight.fareClasses[selectedClass]?.price | number}} per person
+        </span>
+      </div>
+      <button class="btn btn-primary" (click)="proceed()">Choose Seats →</button>
+    </div>
+  </ng-container>
+</div>

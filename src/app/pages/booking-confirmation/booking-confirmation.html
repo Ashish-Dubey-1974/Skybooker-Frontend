@@ -1,0 +1,48 @@
+<div class="page-container confirm-page">
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+
+  <ng-container *ngIf="booking && !loading">
+    <div class="success-banner">
+      <div class="success-icon">✅</div>
+      <h1>Booking Confirmed!</h1>
+      <p>Your booking is confirmed. Check your email for the e-ticket.</p>
+    </div>
+
+    <div class="pnr-card card">
+      <div class="pnr-label">PNR Code</div>
+      <div class="pnr-code">{{booking.pnrCode}}</div>
+      <div class="pnr-note">Use this code for check-in and any booking queries</div>
+    </div>
+
+    <div class="details-grid">
+      <div class="card" *ngIf="booking.flight">
+        <h3 class="section-heading">Flight Details</h3>
+        <div class="detail-row"><span>Route</span><strong>{{booking.flight.originCode}} → {{booking.flight.destinationCode}}</strong></div>
+        <div class="detail-row"><span>Airline</span><span>{{booking.flight.airlineName}} · {{booking.flight.flightNumber}}</span></div>
+        <div class="detail-row"><span>Date</span><span>{{formatDate(booking.flight.departureTime)}}</span></div>
+        <div class="detail-row"><span>Departure</span><span>{{formatTime(booking.flight.departureTime)}}</span></div>
+        <div class="detail-row"><span>Arrival</span><span>{{formatTime(booking.flight.arrivalTime)}}</span></div>
+        <div class="detail-row"><span>Status</span><span class="badge badge-success">{{booking.status}}</span></div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-heading">Passengers</h3>
+        <div class="passenger-row" *ngFor="let p of booking.passengers">
+          <strong>{{p.title}} {{p.firstName}} {{p.lastName}}</strong>
+          <span class="badge badge-neutral">Seat {{p.seatNumber}}</span>
+        </div>
+        <div *ngIf="payment" class="payment-summary">
+          <div class="detail-row"><span>Amount Paid</span><strong>₹{{payment.amount | number}}</strong></div>
+          <div class="detail-row"><span>Mode</span><span>{{payment.paymentMode}}</span></div>
+          <div class="detail-row"><span>Transaction ID</span><span class="mono">{{payment.transactionId || 'N/A'}}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <a routerLink="/my-bookings" class="btn btn-secondary">📋 View All Bookings</a>
+      <a [routerLink]="['/checkin', booking.bookingId]" class="btn btn-primary">✈ Web Check-In</a>
+      <button *ngIf="payment" class="btn btn-secondary" (click)="downloadReceipt()">📥 Download Receipt</button>
+    </div>
+  </ng-container>
+</div>

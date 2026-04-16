@@ -1,0 +1,77 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1 class="page-title" style="margin:0">Manage Flights</h1>
+    <button class="btn btn-primary" (click)="showForm=true;editFlight=null">+ Add Flight</button>
+  </div>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+  <div class="alert alert-success" *ngIf="success">{{success}}</div>
+
+  <!-- Add/Edit Form -->
+  <div class="card form-panel" *ngIf="showForm">
+    <h3 class="section-heading">{{editFlight ? 'Edit Flight' : 'New Flight'}}</h3>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Flight Number</label><input class="form-control" [(ngModel)]="form.flightNumber" placeholder="e.g. AI-101" /></div>
+      <div class="form-group"><label class="form-label">Aircraft Type</label><input class="form-control" [(ngModel)]="form.aircraftType" placeholder="e.g. Airbus A320" /></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Origin Airport</label>
+        <select class="form-control" [(ngModel)]="form.originAirportCode">
+          <option value="">Select airport</option>
+          <option *ngFor="let a of airports" [value]="a.iataCode">{{a.iataCode}} — {{a.name}}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Destination Airport</label>
+        <select class="form-control" [(ngModel)]="form.destinationAirportCode">
+          <option value="">Select airport</option>
+          <option *ngFor="let a of airports" [value]="a.iataCode">{{a.iataCode}} — {{a.name}}</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Departure Time</label><input class="form-control" type="datetime-local" [(ngModel)]="form.departureTime" /></div>
+      <div class="form-group"><label class="form-label">Arrival Time</label><input class="form-control" type="datetime-local" [(ngModel)]="form.arrivalTime" /></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Total Seats</label><input class="form-control" type="number" [(ngModel)]="form.totalSeats" /></div>
+      <div class="form-group"><label class="form-label">Base Price (₹)</label><input class="form-control" type="number" [(ngModel)]="form.basePrice" /></div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-primary" (click)="save()">Save Flight</button>
+      <button class="btn btn-secondary" (click)="showForm=false">Cancel</button>
+    </div>
+  </div>
+
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="table-wrapper" *ngIf="!loading">
+    <table>
+      <thead><tr><th>Flight</th><th>Route</th><th>Departure</th><th>Status</th><th>Seats</th><th>Base Price</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let f of flights">
+          <td><strong>{{f.flightNumber}}</strong><br><small style="color:#94a3b8">{{f.aircraftType}}</small></td>
+          <td>{{f.originAirportCode}} → {{f.destinationAirportCode}}</td>
+          <td>{{formatDate(f.departureTime)}}</td>
+          <td>
+            <select class="status-select" [(ngModel)]="f.status" (change)="updateStatus(f, f.status)" [ngClass]="statusBadge(f.status)">
+              <option *ngFor="let status of statusOptions">{{status}}</option>
+            </select>
+          </td>
+          <td>{{f.availableSeats}}</td>
+          <td>₹{{f.basePrice | number}}</td>
+          <td class="action-td">
+            <button class="btn btn-secondary btn-sm" (click)="edit(f)">Edit</button>
+            <a [routerLink]="['/airline/flights', f.flightId, 'seats']" class="btn btn-secondary btn-sm">Seats</a>
+            <a [routerLink]="['/airline/flights', f.flightId, 'manifest']" class="btn btn-secondary btn-sm">Manifest</a>
+            <a [routerLink]="['/airline/flights', f.flightId, 'revenue']" class="btn btn-secondary btn-sm">Revenue</a>
+            <button class="btn btn-danger btn-sm" (click)="delete(f)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="empty-state" *ngIf="!loading && flights.length === 0">
+    <h3>No flights found</h3>
+    <p>Add a flight to see it here and configure its seats.</p>
+  </div>
+</div>

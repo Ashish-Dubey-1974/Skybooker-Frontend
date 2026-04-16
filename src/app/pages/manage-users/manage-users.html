@@ -1,0 +1,43 @@
+<div class="page-container">
+  <h1 class="page-title">Manage Users</h1>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+  <div class="alert alert-success" *ngIf="success">{{success}}</div>
+  <div class="filter-bar">
+    <input class="form-control" type="text" [(ngModel)]="searchQuery" (input)="applyFilter()" placeholder="Search by name or email..." style="max-width:320px" />
+    <select class="form-control" [(ngModel)]="filterRole" (change)="applyFilter()" style="max-width:180px">
+      <option value="">All Roles</option>
+      <option value="PASSENGER">Passenger</option>
+      <option value="AIRLINE_STAFF">Airline Staff</option>
+      <option value="ADMIN">Admin</option>
+    </select>
+    <span class="result-count">{{filtered.length}} users</span>
+  </div>
+  <div class="loading-spinner" *ngIf="loading"><div class="spinner"></div></div>
+  <div class="table-wrapper" *ngIf="!loading">
+    <table>
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let u of filtered">
+          <td><strong>{{u.fullName}}</strong></td>
+          <td>{{u.email}}</td>
+          <td class="role-cell">
+            <span class="badge" [ngClass]="u.role==='ADMIN'?'badge-danger':u.role==='AIRLINE_STAFF'?'badge-warning':'badge-info'">{{displayRole(u.role)}}</span>
+            <select
+              class="form-control role-select"
+              [ngModel]="u.role"
+              (ngModelChange)="changeRole(u, $event)"
+              [disabled]="roleSaving.has(u.userId)">
+              <option *ngFor="let role of roleOptions" [value]="role">{{displayRole(role)}}</option>
+            </select>
+          </td>
+          <td><span class="badge" [ngClass]="u.isActive ? 'badge-success' : 'badge-neutral'">{{u.isActive ? 'Active' : 'Suspended'}}</span></td>
+          <td class="action-td">
+            <button *ngIf="u.isActive" class="btn btn-secondary btn-sm" (click)="suspend(u)">Suspend</button>
+            <button *ngIf="!u.isActive" class="btn btn-success btn-sm" (click)="reactivate(u)">Reactivate</button>
+            <button class="btn btn-danger btn-sm" (click)="delete(u)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

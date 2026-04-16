@@ -1,0 +1,7 @@
+.back-link { display: inline-flex; align-items: center; color: #0ea5e9; font-size: 0.875rem; font-weight: 500; text-decoration: none; margin-bottom: 1rem; }
+.section-heading { font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem; }
+.revenue-class-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.875rem; }
+.class-name { width: 80px; font-weight: 600; font-size: 0.875rem; }
+.revenue-bar-wrap { flex: 1; height: 20px; background: #f1f5f9; border-radius: 10px; overflow: hidden; }
+.revenue-bar { height: 100%; background: linear-gradient(90deg, #0ea5e9, #0369a1); border-radius: 10px; transition: width 0.5s; }
+.class-amount { width: 110px; text-align: right; font-weight: 700; font-size: 0.875rem; color: #0369a1; }

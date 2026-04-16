@@ -1,0 +1,24 @@
+.flights-layout { display: grid; grid-template-columns: 260px 1fr; gap: 1.5rem; }
+@media (max-width: 768px) { .flights-layout { grid-template-columns: 1fr; } }
+.filters-sidebar { height: fit-content; position: sticky; top: 76px; }
+.filter-title { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: #1e293b; }
+.results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem; }
+.results-count { font-size: 0.875rem; color: #64748b; font-weight: 500; }
+.flight-card { background: white; border-radius: 12px; border: 1.5px solid #e2e8f0; padding: 1.25rem 1.5rem; margin-bottom: 0.875rem; display: flex; align-items: center; gap: 1.25rem; cursor: pointer; transition: all 0.15s; }
+.flight-card:hover { border-color: #0ea5e9; box-shadow: 0 3px 16px rgba(14,165,233,0.13); }
+.airline-logo { width: 48px; text-align: center; }
+.airline-logo img { width: 40px; height: 40px; object-fit: contain; }
+.airline-abbr { width: 40px; height: 40px; border-radius: 8px; background: #e0f2fe; color: #0369a1; font-weight: 800; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
+.flight-route-info { flex: 1; }
+.route-times { display: flex; align-items: center; gap: 0.75rem; font-size: 1.15rem; font-weight: 700; margin-bottom: 0.3rem; }
+.route-line { display: flex; align-items: center; gap: 0.4rem; flex: 1; }
+.route-code { font-size: 0.75rem; color: #64748b; font-weight: 600; }
+.line { flex: 1; height: 1.5px; background: #e2e8f0; }
+.duration-label { font-size: 0.72rem; color: #94a3b8; font-weight: 500; white-space: nowrap; }
+.route-cities { display: flex; justify-content: space-between; font-size: 0.8rem; color: #64748b; margin-bottom: 0.4rem; }
+.flight-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; }
+.tag { background: #f1f5f9; color: #475569; font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 4px; font-weight: 500; }
+.flight-meta { text-align: right; min-width: 100px; }
+.flight-price { font-size: 1.4rem; font-weight: 800; color: #0369a1; }
+.seats-left { font-size: 0.8rem; color: #64748b; margin: 0.2rem 0 0.6rem; }
+.seats-left.low { color: #ef4444; font-weight: 600; }

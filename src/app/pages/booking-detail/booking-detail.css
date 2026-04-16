@@ -1,0 +1,21 @@
+.back-link { display: inline-flex; align-items: center; color: #0ea5e9; font-size: 0.875rem; font-weight: 500; text-decoration: none; margin-bottom: 1.25rem; }
+.booking-title-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+.pnr-display { font-size: 0.9rem; color: #475569; } .pnr-display strong { font-family: monospace; color: #0369a1; font-size: 1.1rem; letter-spacing: 0.1em; }
+.section-heading { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.875rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.5rem; }
+.flight-detail-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.fd-times { min-width: 90px; }
+.fd-times > div:first-child { font-size: 1.4rem; font-weight: 800; }
+.fd-code { font-size: 0.75rem; color: #64748b; font-weight: 600; }
+.fd-city { font-size: 0.72rem; color: #94a3b8; }
+.fd-middle { flex: 1; display: flex; align-items: center; gap: 0.4rem; }
+.fd-line { flex: 1; height: 2px; background: #e2e8f0; }
+.fd-duration { font-size: 0.8rem; color: #0ea5e9; font-weight: 600; white-space: nowrap; }
+.detail-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.chip { background: #f1f5f9; padding: 0.25rem 0.65rem; border-radius: 20px; font-size: 0.8rem; color: #475569; }
+.details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1rem 0; }
+@media (max-width: 640px) { .details-grid { grid-template-columns: 1fr; } }
+.fare-row { display: flex; justify-content: space-between; padding: 0.35rem 0; font-size: 0.875rem; color: #475569; }
+.fare-total { display: flex; justify-content: space-between; font-weight: 800; font-size: 1.05rem; padding: 0.6rem 0; border-top: 2px solid #e2e8f0; margin-top: 0.5rem; }
+.mono { font-family: monospace; font-size: 0.8rem; }
+.action-row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+.card { margin-bottom: 1rem; }

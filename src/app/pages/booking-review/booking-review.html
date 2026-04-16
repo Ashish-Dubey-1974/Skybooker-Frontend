@@ -1,0 +1,62 @@
+<div class="page-container">
+  <h1 class="page-title">Review Your Booking</h1>
+  <div class="alert alert-error" *ngIf="error">{{error}}</div>
+
+  <div class="review-layout">
+    <div class="review-main">
+      <div class="card" *ngIf="flight">
+        <h3 class="section-heading">Flight Details</h3>
+        <div class="flight-summary-row">
+          <div>
+            <div class="summary-route">{{flight.originAirportCode}} → {{flight.destinationAirportCode}}</div>
+            <div class="summary-meta">{{flight.airlineName}} · {{flight.flightNumber}}</div>
+            <div class="summary-meta">{{formatDate(flight.departureTime)}} · {{formatTime(flight.departureTime)}} → {{formatTime(flight.arrivalTime)}}</div>
+          </div>
+          <span class="badge badge-info">{{tripType.replace('_',' ')}}</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-heading">Passengers ({{passengers.length}})</h3>
+        <div class="passenger-row" *ngFor="let p of passengers; let i=index">
+          <div><strong>{{p.title}} {{p.firstName}} {{p.lastName}}</strong> <span class="badge badge-neutral">{{p.passengerType}}</span></div>
+          <div class="pax-meta">Seat: {{p.seatNumber}} · DOB: {{p.dateOfBirth}} · Passport: {{p.passportNumber}}</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="section-heading">Contact Details</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" [(ngModel)]="contactEmail" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input class="form-control" type="tel" [(ngModel)]="contactPhone" required placeholder="+91 XXXXXXXXXX" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-sidebar">
+      <div class="card fare-card">
+        <h3 class="section-heading">Fare Summary</h3>
+        <ng-container *ngIf="fareSummary">
+          <div class="fare-row"><span>Base Fare</span><span>₹{{fareSummary.baseFare | number}}</span></div>
+          <div class="fare-row"><span>GST</span><span>₹{{fareSummary.gst | number}}</span></div>
+          <div class="fare-row"><span>Fuel Surcharge</span><span>₹{{fareSummary.fuelSurcharge | number}}</span></div>
+          <div class="fare-row" *ngIf="fareSummary.baggageCost > 0"><span>Baggage</span><span>₹{{fareSummary.baggageCost | number}}</span></div>
+          <div class="fare-row" *ngIf="fareSummary.mealCost > 0"><span>Meal</span><span>₹{{fareSummary.mealCost | number}}</span></div>
+          <div class="fare-total"><span>Total</span><span>₹{{fareSummary.totalFare | number}}</span></div>
+        </ng-container>
+        <div class="fare-row" *ngIf="!fareSummary && flight">
+          <span>Estimated</span><span>₹{{flight.basePrice * (passengers.length || 1) | number}}</span>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:1rem" (click)="confirmBooking()" [disabled]="loading">
+          {{loading ? 'Creating Booking...' : 'Proceed to Payment →'}}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

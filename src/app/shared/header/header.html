@@ -1,0 +1,45 @@
+<header class="site-header" *ngIf="currentUser$ | async as user; else guestHeader">
+  <div class="header-brand">
+    <a routerLink="/" class="brand-link">✈ SkyBooker</a>
+  </div>
+  <nav class="header-nav" [class.open]="menuOpen">
+    <ng-container *ngIf="user.role === 'PASSENGER'">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+      <a routerLink="/flights" routerLinkActive="active">Flights</a>
+      <a routerLink="/my-bookings" routerLinkActive="active">My Bookings</a>
+      <a routerLink="/notifications" routerLinkActive="active">
+        Alerts <span class="notif-badge" *ngIf="unreadCount > 0">{{unreadCount}}</span>
+      </a>
+    </ng-container>
+    <ng-container *ngIf="user.role === 'AIRLINE_STAFF'">
+      <a routerLink="/airline/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/airline/flights" routerLinkActive="active">My Flights</a>
+    </ng-container>
+    <ng-container *ngIf="user.role === 'ADMIN'">
+      <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/admin/users" routerLinkActive="active">Users</a>
+      <a routerLink="/admin/airlines" routerLinkActive="active">Airlines</a>
+      <a routerLink="/admin/bookings" routerLinkActive="active">Bookings</a>
+      <a routerLink="/admin/analytics" routerLinkActive="active">Analytics</a>
+    </ng-container>
+    <a routerLink="/profile" routerLinkActive="active" class="profile-link">
+      <span class="avatar">{{user.fullName.charAt(0).toUpperCase()}}</span>
+      {{user.fullName.split(' ')[0]}}
+    </a>
+    <button class="btn btn-secondary btn-sm" type="button" (click)="logout()">Logout</button>
+  </nav>
+  <button class="menu-toggle" (click)="toggleMenu()">☰</button>
+</header>
+
+<ng-template #guestHeader>
+  <header class="site-header">
+    <div class="header-brand">
+      <a routerLink="/" class="brand-link">✈ SkyBooker</a>
+    </div>
+    <nav class="header-nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Home</a>
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+      <a routerLink="/register" class="btn btn-primary btn-sm">Sign Up</a>
+    </nav>
+  </header>
+</ng-template>
